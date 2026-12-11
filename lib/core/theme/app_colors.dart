@@ -27,4 +27,8 @@ class AppColors {
   static const Color matchHigh = Color(0xFF6EE7A8);
   static const Color matchMedium = Color(0xFFF7C56B);
   static const Color matchLow = Color(0xFFFF9A9A);
+
+  // Input fields
+  static const Color inputFill = surface;
+  static const Color inputHint = textMuted;
 }
