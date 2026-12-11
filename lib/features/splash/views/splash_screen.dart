@@ -1,4 +1,6 @@
+
 import 'package:material_ui/material_ui.dart';
+import 'package:careerpulse_mobile/core/theme/app_colors.dart';
 import 'package:careerpulse_mobile/features/onboarding/views/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -8,25 +10,55 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _subtitleAnimation;
+  late final Animation<double> _logoAnimation;
+
   @override
   void initState() {
     super.initState();
 
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1000),
+    );
+
+    _subtitleAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.0, 0.6, curve: Curves.easeOut),
+    );
+
+    _logoAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.6, 1.0, curve: Curves.easeOut),
+    );
+
+    _controller.forward();
+
     Future.delayed(const Duration(seconds: 3), () {
       if (!mounted) return;
 
-      Navigator.push(
+      Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const OnboardingScreen()),
+        MaterialPageRoute(
+          builder: (context) => const OnboardingScreen(),
+        ),
       );
     });
   }
 
   @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.background,
       body: Container(
         width: double.infinity,
         decoration: BoxDecoration(
@@ -34,8 +66,8 @@ class _SplashScreenState extends State<SplashScreen> {
             begin: Alignment.center,
             end: Alignment.bottomCenter,
             colors: [
-              Colors.black,
-              const Color(0xFF7B5EA7).withValues(alpha: 0.50),
+              AppColors.background,
+              AppColors.secondary.withValues(alpha: 0.50),
             ],
           ),
         ),
@@ -47,10 +79,13 @@ class _SplashScreenState extends State<SplashScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   // Logo
-                  Image.asset(
-                    'assets/images/careerpulse_logo.png',
-                    width: 120,
-                    height: 120,
+                  FadeTransition(
+                    opacity: _logoAnimation,
+                    child: Image.asset(
+                      'assets/images/careerpulse_logo.png',
+                      width: 120,
+                      height: 120,
+                    ),
                   ),
 
                   const SizedBox(height: 25),
@@ -60,7 +95,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     'CareerPulse',
                     style: TextStyle(
                       fontFamily: 'HankenGrotesk',
-                      color: Color(0xFFCCC4D1),
+                      color: AppColors.textSecondary,
                       fontSize: 36,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -1.5,
@@ -70,16 +105,19 @@ class _SplashScreenState extends State<SplashScreen> {
                   const SizedBox(height: 18),
 
                   // Subtitle
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 35),
-                    child: Text(
-                      'Unlock your career potential with editorial-grade insights and personalized pathfinding.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'HankenGrotesk',
-                        color: Color(0xFF9B83B5),
-                        fontSize: 14,
-                        height: 1.5,
+                  FadeTransition(
+                    opacity: _subtitleAnimation,
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 35),
+                      child: Text(
+                        'Unlock your career potential with editorial-grade insights and personalized pathfinding.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'HankenGrotesk',
+                          color: AppColors.textMuted,
+                          fontSize: 14,
+                          height: 1.5,
+                        ),
                       ),
                     ),
                   ),
