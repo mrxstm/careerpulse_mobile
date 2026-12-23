@@ -71,8 +71,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(width: 12),
                 Image.asset(
                   'assets/images/careerpulse_logo.png',
-                  width: 48,
-                  height: 48,
+                  width: 50,
+                  height: 50,
                 ),
               ],
             ),
@@ -83,14 +83,14 @@ class _LoginScreenState extends State<LoginScreen> {
             const Text(
               'Login',
               style: TextStyle(
-                color: AppColors.textPrimary,
+                color: AppColors.textSecondary,
                 fontSize: 32,
                 fontWeight: FontWeight.w800,
               ),
             ),
             const SizedBox(height: 8),
             const Text(
-              'Enter your credentials to access career pulse.',
+              'Enter your credentials to access \ncareer pulse.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: AppColors.textMuted,

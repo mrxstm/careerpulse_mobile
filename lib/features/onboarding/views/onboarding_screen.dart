@@ -1,5 +1,5 @@
 import 'package:careerpulse_mobile/core/theme/app_colors.dart';
-import 'package:careerpulse_mobile/features/dashboard/views/dashboard_screen.dart';
+import 'package:careerpulse_mobile/features/auth/views/signup_screen.dart';
 import 'package:careerpulse_mobile/features/onboarding/widgets/onboarding_button.dart';
 import 'package:careerpulse_mobile/features/onboarding/widgets/onboarding_indicator.dart';
 import 'package:careerpulse_mobile/features/onboarding/widgets/onboarding_page.dart';
@@ -68,7 +68,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _finish() {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => const DashboardScreen()),
+      MaterialPageRoute(builder: (context) => const SignupScreen()),
     );
   }
   @override
