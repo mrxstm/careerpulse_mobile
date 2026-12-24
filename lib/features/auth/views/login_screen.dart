@@ -1,7 +1,8 @@
 
 
 import 'package:careerpulse_mobile/core/theme/app_colors.dart';
-import 'package:careerpulse_mobile/features/dashboard/views/dashboard_screen.dart';
+import 'package:careerpulse_mobile/features/home/views/home_screen.dart';
+import 'package:careerpulse_mobile/features/navigation/main_navigation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/auth_background.dart';
@@ -44,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => const DashboardScreen()),
+      MaterialPageRoute(builder: (context) => const MainNavigation()),
     );
   }
 
