@@ -1,4 +1,3 @@
-
 import 'package:careerpulse_mobile/core/theme/app_colors.dart';
 import 'package:careerpulse_mobile/features/analyze/views/analyze_screen.dart';
 import 'package:careerpulse_mobile/features/home/views/home_screen.dart';
@@ -19,7 +18,18 @@ class _MainNavigationState extends State<MainNavigation> {
 
   // Navigation pages
   List<Widget> get _pages => [
-    HomeScreen(),
+    HomeScreen(
+      onAnalyzeTap: () {
+        setState(() {
+          _selectedIndex = 1;
+        });
+      },
+      onRoadmapTap: () {
+        setState(() {
+          _selectedIndex = 2;
+        });
+      },
+    ),
     AnalyzeScreen(),
     RoadmapScreen(),
     ProfileScreen(),
