@@ -23,6 +23,10 @@ class AppColors {
   static const Color selectedItem = primary;
   static const Color unselectedItem = textSecondary;
 
+  // Success and Error
+  static const Color error = Color.fromARGB(255, 232, 100, 100);
+  static const Color success = Color(0xFF6EE7A8);
+
   // Match badges (high / medium / low). Backgrounds are the text color at low opacity.
   static const Color matchHigh = Color(0xFF6EE7A8);
   static const Color matchMedium = Color(0xFFF7C56B);
