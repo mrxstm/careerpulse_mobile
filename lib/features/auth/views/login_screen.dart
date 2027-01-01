@@ -1,15 +1,11 @@
-
-
 import 'package:careerpulse_mobile/core/theme/app_colors.dart';
-import 'package:careerpulse_mobile/features/home/views/home_screen.dart';
+import 'package:careerpulse_mobile/features/auth/views/signup_screen.dart';
+import 'package:careerpulse_mobile/features/auth/widgets/auth_background.dart';
+import 'package:careerpulse_mobile/features/auth/widgets/auth_button.dart';
+import 'package:careerpulse_mobile/features/auth/widgets/auth_footer_link.dart';
+import 'package:careerpulse_mobile/features/auth/widgets/auth_text_field.dart';
 import 'package:careerpulse_mobile/features/navigation/main_navigation.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../widgets/auth_background.dart';
-import '../widgets/auth_button.dart';
-import '../widgets/auth_footer_link.dart';
-import '../widgets/auth_text_field.dart';
-import 'signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -124,8 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: () {
-                },
+                onPressed: () {},
                 style: TextButton.styleFrom(
                   foregroundColor: AppColors.secondary,
                   textStyle: const TextStyle(

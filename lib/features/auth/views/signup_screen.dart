@@ -1,15 +1,11 @@
-
-
 import 'package:careerpulse_mobile/core/theme/app_colors.dart';
-import 'package:careerpulse_mobile/features/home/views/home_screen.dart';
+import 'package:careerpulse_mobile/features/auth/views/login_screen.dart';
+import 'package:careerpulse_mobile/features/auth/widgets/auth_background.dart';
+import 'package:careerpulse_mobile/features/auth/widgets/auth_button.dart';
+import 'package:careerpulse_mobile/features/auth/widgets/auth_footer_link.dart';
+import 'package:careerpulse_mobile/features/auth/widgets/auth_text_field.dart';
 import 'package:careerpulse_mobile/features/navigation/main_navigation.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../widgets/auth_background.dart';
-import '../widgets/auth_button.dart';
-import '../widgets/auth_footer_link.dart';
-import '../widgets/auth_text_field.dart';
-import 'login_screen.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -105,8 +101,7 @@ class _SignupScreenState extends State<SignupScreen> {
             const SizedBox(height: 32),
 
             _GoogleButton(
-              onPressed: () {
-              },
+              onPressed: () {},
             ),
 
             const SizedBox(height: 32),
@@ -130,7 +125,9 @@ class _OrDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const line = Expanded(child: Divider(color: AppColors.border, thickness: 1));
+    const line = Expanded(
+      child: Divider(color: AppColors.border, thickness: 1),
+    );
 
     return const Row(
       children: [
@@ -180,7 +177,6 @@ class _GoogleButton extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-
                 Image.asset(
                   'assets/images/google.png',
                   width: 19,

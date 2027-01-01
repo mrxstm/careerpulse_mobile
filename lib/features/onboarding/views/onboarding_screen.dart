@@ -21,27 +21,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static const List<OnboardingPage> _pages = [
     OnboardingPage(
-      illustration: ResumeIllustrationCard(), 
-      title: "Your Resume, Analyzed.", 
-      description: "Discover how well your resume matches your dream job. Get meaningful insights into your strengths and experience."
-      ),
+      illustration: ResumeIllustrationCard(),
+      title: 'Your Resume, Analyzed.',
+      description: 'Discover how well your resume matches your dream job. Get meaningful insights into your strengths and experience.',
+    ),
 
     OnboardingPage(
       illustration: SkillCardsIllustration(),
       title: "Know What You're Missing.",
-      description:
-          'Identify the skills employers are looking for and understand where you need to improve.',
-      ),
-      
+      description: 'Identify the skills employers are looking for and understand where you need to improve.',
+    ),
+
     OnboardingPage(
       illustration: RoadmapIllustration(),
       title: 'Turn Goals Into Progress.',
-      description:
-          'Get a personalized learning roadmap that helps you develop the skills needed for your next career opportunity.',
-      ),
+      description: 'Get a personalized learning roadmap that helps you develop the skills needed for your next career opportunity.',
+    ),
   ];
 
-    bool get _isLastPage => _currentPage == _pages.length - 1;
+  bool get _isLastPage => _currentPage == _pages.length - 1;
 
   @override
   void dispose() {
@@ -57,7 +55,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-    void _onNext() {
+  void _onNext() {
     if (_isLastPage) {
       _finish();
     } else {
@@ -71,6 +69,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       MaterialPageRoute(builder: (context) => const SignupScreen()),
     );
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -89,7 +88,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   maintainAnimation: true,
                   maintainState: true,
                   child: TextButton(
-                    onPressed: () => _goToPage(_pages.length-1),
+                    onPressed: () => _goToPage(_pages.length - 1),
                     style: TextButton.styleFrom(
                       foregroundColor: AppColors.textMuted,
                       textStyle: const TextStyle(
@@ -97,7 +96,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    child: const Text("Skip"),
+                    child: const Text('Skip'),
                   ),
                 ),
               ),
@@ -112,7 +111,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
 
-               // Indicator + button
+            // Indicator + button
             OnboardingIndicator(
               count: _pages.length,
               currentIndex: _currentPage,
