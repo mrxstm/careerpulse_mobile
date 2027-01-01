@@ -30,9 +30,9 @@ class _MainNavigationState extends State<MainNavigation> {
         });
       },
     ),
-    AnalyzeScreen(),
-    RoadmapScreen(),
-    ProfileScreen(),
+    const AnalyzeScreen(),
+    const RoadmapScreen(),
+    const ProfileScreen(),
   ];
 
   // Navigation items
@@ -124,7 +124,7 @@ class _MainNavigationState extends State<MainNavigation> {
           child: IndexedStack(index: _selectedIndex, children: _pages),
         ),
       ),
-      bottomNavigationBar: Container(
+      bottomNavigationBar: ColoredBox(
         color: Theme.of(context).scaffoldBackgroundColor,
         child: SafeArea(
           top: false,
@@ -143,13 +143,13 @@ class _MainNavigationState extends State<MainNavigation> {
 // Navigation item model
 
 class _NavigationItem {
-  final String label;
-  final String icon;
-  final String selectedIcon;
-
   const _NavigationItem({
     required this.label,
     required this.icon,
     required this.selectedIcon,
   });
+
+  final String label;
+  final String icon;
+  final String selectedIcon;
 }
