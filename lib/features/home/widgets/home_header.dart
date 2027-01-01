@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -9,7 +8,6 @@ class HomeHeader extends StatelessWidget {
     return SizedBox(
       height: 48,
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           const Icon(
             Icons.account_circle_outlined,
@@ -20,7 +18,7 @@ class HomeHeader extends StatelessWidget {
 
           const Expanded(
             child: Text(
-              "Satyam Shrestha",
+              'Satyam Shrestha',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

@@ -1,4 +1,3 @@
-
 import 'package:careerpulse_mobile/core/theme/app_colors.dart';
 import 'package:careerpulse_mobile/features/home/widgets/recent_analysis_card.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,27 +12,26 @@ class RecentAnalysesSection extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              "Recent Analyses", 
+            const Text(
+              'Recent Analyses',
               style: TextStyle(
-                fontSize: 24, 
+                fontSize: 24,
                 fontWeight: FontWeight.w500,
-                color:  AppColors.textPrimary
-                ),
+                color: AppColors.textPrimary,
               ),
-              TextButton(
-                onPressed: () {}, 
-                child: const Text(
-                  "See all", 
-                  style: TextStyle(
-                    color: AppColors.primary,
-                    fontSize: 16
-                  ),
-                )
+            ),
+            TextButton(
+              onPressed: () {},
+              child: const Text(
+                'See all',
+                style: TextStyle(color: AppColors.primary, fontSize: 16),
               ),
+            ),
           ],
         ),
-        SizedBox(height: 12,),
+        const SizedBox(
+          height: 12,
+        ),
 
         ListView(
           shrinkWrap: true,
@@ -47,7 +45,9 @@ class RecentAnalysesSection extends StatelessWidget {
               matchColor: AppColors.matchHigh,
               backgroundColor: AppColors.matchHigh.withValues(alpha: 0.15),
             ),
-            SizedBox(height: 14,),
+            const SizedBox(
+              height: 14,
+            ),
             RecentAnalysisCard(
               icon: Icons.code,
               jobTitle: 'React Engineer',
@@ -56,10 +56,9 @@ class RecentAnalysesSection extends StatelessWidget {
               date: 'Oct 21, 2026',
               matchColor: AppColors.matchMedium,
               backgroundColor: AppColors.matchMedium.withValues(alpha: 0.15),
-
             ),
           ],
-        )
+        ),
       ],
     );
   }

@@ -3,13 +3,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeActionButton extends StatelessWidget {
-  final String icon;
-  final String label;
-  final Color color;
-  final Color textColor;
-  final BorderSide border;
-  final VoidCallback onTap;
-
   const new({
     super.key,
     required this.icon,
@@ -19,6 +12,13 @@ class HomeActionButton extends StatelessWidget {
     required this.border,
     required this.onTap,
   });
+
+  final String icon;
+  final String label;
+  final Color color;
+  final Color textColor;
+  final BorderSide border;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +43,7 @@ class HomeActionButton extends StatelessWidget {
 
             children: [
               SvgPicture.asset(icon, width: 35, height: 35),
-              SizedBox(height: 28),
+              const SizedBox(height: 28),
               Text(
                 label,
                 style: TextStyle(
@@ -61,10 +61,14 @@ class HomeActionButton extends StatelessWidget {
 }
 
 class HomeActionButtons extends StatelessWidget {
+  const new({
+    super.key,
+    required this.onAnalyzeTap,
+    required this.onRoadmapTap,
+  });
+
   final VoidCallback onAnalyzeTap;
   final VoidCallback onRoadmapTap;
-  
-  const new({super.key, required this.onAnalyzeTap, required this.onRoadmapTap});
 
   @override
   Widget build(BuildContext context) {
@@ -73,24 +77,24 @@ class HomeActionButtons extends StatelessWidget {
         Expanded(
           child: HomeActionButton(
             onTap: onAnalyzeTap,
-            icon: "assets/icons/analyze_action.svg",
-            label: "Analyze Resume",
+            icon: 'assets/icons/analyze_action.svg',
+            label: 'Analyze Resume',
             color: AppColors.primary,
             textColor: AppColors.background,
             border: BorderSide.none,
           ),
         ),
 
-        SizedBox(width: 12),
+        const SizedBox(width: 12),
 
         Expanded(
           child: HomeActionButton(
             onTap: onRoadmapTap,
-            icon: "assets/icons/roadmap_action.svg",
-            label: "View Roadmaps",
+            icon: 'assets/icons/roadmap_action.svg',
+            label: 'View Roadmaps',
             color: AppColors.surface,
             textColor: AppColors.textPrimary,
-            border: BorderSide(color: AppColors.secondary, width: 0.8),
+            border: const BorderSide(color: AppColors.secondary, width: 0.8),
           ),
         ),
       ],
